@@ -1,0 +1,311 @@
+/* App.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+:root {
+  --bg: #FAFAFA; /* Light mode off-white */
+  --text: #111111; /* Deep charcoal for contrast */
+  --accent: #5D3FD3; /* Digital violet accent */
+  --gray: #888888;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none; /* Hiding default cursor for custom one */
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  width: 100vw;
+}
+
+/* Custom Cursor */
+.cursor-dot,
+.cursor-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--text);
+}
+
+.cursor-outline {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gray);
+  transition: width 0.2s, height 0.2s;
+}
+
+/* Typography Utility Classes */
+h1 { font-size: 6rem; line-height: 0.9; letter-spacing: -0.04em; font-weight: 800; }
+h2 { font-size: 4rem; letter-spacing: -0.03em; margin-bottom: 2rem; }
+h3 { font-size: 2rem; font-weight: 600; }
+p { font-size: 1.1rem; line-height: 1.6; color: #444; }
+
+/* Layout Utilities */
+.section {
+  min-height: 100vh;
+  width: 100%;
+  padding: 4rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-text {
+  z-index: 10;
+  position: relative;
+  mix-blend-mode: exclusion; /* Cool effect over 3D */
+  color: white; /* Inverted due to exclusion */
+}
+
+.canvas-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Grid Layouts */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.skill-item {
+  border: 1px solid #e5e5e5;
+  padding: 2rem;
+  transition: background 0.3s;
+}
+
+.skill-item:hover {
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.project-card {
+  width: 100%;
+  height: 60vh;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 3rem;
+}
+
+.contact-footer {
+  text-align: center;
+  padding: 10rem 2rem;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.social-link {
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--text);
+  border-bottom: 1px solid transparent;
+  transition: border 0.3s;
+}
+
+.social-link:hover {
+  border-bottom: 1px solid var(--text);
+}
+/* --- Scrollytelling & Stacking Cards --- */
+
+.about-scroll-container {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg);
+  /* Make it tall so we have room to scroll */
+  height: 200vh; 
+  display: flex;
+  justify-content: center;
+}
+
+.sticky-wrapper {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  overflow: hidden;
+}
+
+.reveal-text {
+  font-size: 3.5rem; /* Large font for impact */
+  line-height: 1.2;
+  font-weight: 600;
+  color: #333; /* Start gray (inactive) */
+  text-align: center;
+  max-width: 1000px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.word-span {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Stacking Cards Area */
+.stacking-section {
+  background-color: #111; /* Dark mode contrast for this section */
+  color: #fff;
+  padding: 8rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem; /* Gap becomes the scroll distance */
+}
+
+.card-container {
+  width: 100%;
+  max-width: 900px;
+  position: sticky;
+  top: 150px; /* How far from top they stack */
+  margin-bottom: 20vh; /* Space for scrolling */
+}
+
+.info-card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 24px;
+  padding: 3rem;
+  width: 100%;
+  min-height: 300px;
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+  transform-origin: top center;
+  /* Glassmorphism hint */
+  backdrop-filter: blur(10px);
+}
+/* Footer Specifics */
+.footer-section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #050505; /* Deep dark contrast for the footer */
+  color: #fff;
+}
+
+.footer-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.footer-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.magnetic-area {
+  padding: 4rem;
+  /* Increases the hit area for the magnet effect */
+}
+
+.email-button {
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 50%;
+  width: 250px;
+  height: 250px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none; /* We use our custom cursor */
+  transition: transform 0.1s;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.footer-link {
+  font-size: 1.2rem;
+  color: #888;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.footer-link:hover {
+  color: #fff;
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: #fff;
+  bottom: -5px;
+  left: 0;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.footer-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
