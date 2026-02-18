@@ -54,6 +54,26 @@ h2 { font-size: 4rem; letter-spacing: -0.03em; margin-bottom: 2rem; }
 h3 { font-size: 2rem; font-weight: 600; }
 p { font-size: 1.1rem; line-height: 1.6; color: #444; }
 
+.skills-title-parent {
+  display: inline-flex;
+  gap: 0;
+}
+
+.skills-title-revealed,
+.skills-title-encrypted {
+  display: inline-block;
+  transition: color 120ms ease, opacity 120ms ease;
+}
+
+.skills-title-revealed {
+  color: #111;
+}
+
+.skills-title-encrypted {
+  color: #6c6c6c;
+  opacity: 0.65;
+}
+
 /* Layout Utilities */
 .section {
   min-height: 100vh;
